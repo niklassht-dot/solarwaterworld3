@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solarwaterworld | Premium Solar-Schifffahrt Berlin</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#002B4D',
+                        gold: '#D4AF37',
+                        water: '#E0F2FE',
+                        sun: '#FFD700'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #ffffff; color: #002B4D; }
+        .reveal { opacity: 0; transform: translateY(20px); transition: all 1s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        
+        .glass-nav { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px); }
+        
+        .img-hover img { transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .img-hover:hover img { transform: scale(1.05); }
+
+        /* Custom Cursor Style Feel */
+        .btn-elegant {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s;
+        }
+        .btn-elegant::before {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; width: 100%; height: 0;
+            background: #002B4D;
+            transition: all 0.4s;
+            z-index: -1;
+        }
+        .btn-elegant:hover { color: white; }
+        .btn-elegant:hover::before { height: 100%; }
+        
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        const Icon = ({ name, size = 20, className = "" }) => {
+            useEffect(() => { if (window.lucide) window.lucide.createIcons(); }, [name]);
+            return <i data-lucide={name} style={{ width: size, height: size }} className={`inline-block ${className}`}></i>;
+        };
+
+        const ScrollReveal = ({ children, className = "" }) => {
+            const ref = useRef(null);
+            const [isVisible, setIsVisible] = useState(false);
+            useEffect(() => {
+                const observer = new IntersectionObserver(([entry]) => {
+                    if (entry.isIntersecting) { setIsVisible(true); }
+                }, { threshold: 0.1 });
+                if (ref.current) observer.observe(ref.current);
+                return () => observer.disconnect();
+            }, []);
+            return <div ref={ref} className={`reveal ${isVisible ? 'active' : ''} ${className}`}>{children}</div>;
+        };
+
+        function App() {
+            return (
+                <div className="min-h-screen">
+                    {/* Minimalist Nav */}
+                    <nav className="fixed top-0 w-full z-50 glass-nav border-b border-slate-100">
+                        <div className="max-w-7xl mx-auto px-8 h-24 flex items-center justify-between">
+                            <div className="flex items-center gap-3">
+                                <Icon name="sun" className="text-gold" size={28} />
+                                <span className="text-2xl font-serif font-bold tracking-tight">Solarwaterworld</span>
+                            </div>
+                            <div className="hidden lg:flex items-center gap-12 text-sm font-medium uppercase tracking-widest">
+                                <a href="#konzept" className="hover:text-gold transition-colors">Konzept</a>
+                                <a href="#flotte" className="hover:text-gold transition-colors">Flotte</a>
+                                <a href="#erlebnis" className="hover:text-gold transition-colors">Erlebnis</a>
+                                <a href="#kontakt" className="btn-elegant border border-navy px-8 py-3">Anfrage</a>
+                            </div>
+                        </div>
+                    </nav>
+
+                    {/* Hero: Editorial Style */}
+                    <section className="pt-24 min-h-screen flex flex-col">
+                        <div className="flex-grow grid grid-cols-1 lg:grid-cols-12">
+                            <div className="lg:col-span-5 flex flex-col justify-center px-8 lg:px-24 py-16">
+                                <ScrollReveal>
+                                    <span className="text-gold font-medium tracking-[0.3em] uppercase text-xs mb-6 block">Berlin von seiner leisesten Seite</span>
+                                    <h1 className="text-6xl lg:text-8xl font-serif leading-[1.1] mb-8">Stille ist der neue <span className="italic">Luxus.</span></h1>
+                                    <p className="text-slate-500 text-lg max-w-md leading-relaxed mb-12">
+                                        Entdecken Sie die Hauptstadt ohne Motorenlärm. Unsere 100% solarbetriebene Flotte gleitet lautlos durch das Herz Berlins.
+                                    </p>
+                                    <div className="flex items-center gap-8">
+                                        <a href="#flotte" className="font-bold border-b-2 border-navy pb-1 hover:text-gold hover:border-gold transition-all">Die Flotte entdecken</a>
+                                        <div className="flex items-center gap-2 text-slate-400">
+                                            <Icon name="play-circle" />
+                                            <span className="text-xs uppercase tracking-widest">Video ansehen</span>
+                                        </div>
+                                    </div>
+                                </ScrollReveal>
+                            </div>
+                            <div className="lg:col-span-7 relative overflow-hidden">
+                                <img 
+                                    src="https://www.solarwaterworld.de/schiffstouren/wp-content/uploads/sites/4/2022/08/banner.jpg" 
+                                    className="w-full h-full object-cover"
+                                    referrerPolicy="no-referrer"
+                                />
+                                <div className="absolute bottom-12 right-12 bg-white p-8 max-w-xs shadow-2xl hidden md:block">
+                                    <p className="font-serif italic text-xl mb-4">"Ein magisches Erlebnis. Man hört nur das sanfte Plätschern der Wellen."</p>
+                                    <span className="text-xs uppercase tracking-widest font-bold">— Berliner Zeitung</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Sustainability: Icon Grid */}
+                    <section id="konzept" className="py-32 bg-slate-50">
+                        <div className="max-w-7xl mx-auto px-8">
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-24">
+                                <ScrollReveal className="text-center">
+                                    <div className="mb-8 flex justify-center"><Icon name="leaf" size={48} className="text-gold" /></div>
+                                    <h3 className="text-2xl font-serif mb-4">0% Emission</h3>
+                                    <p className="text-slate-500 leading-relaxed">Kein CO2, kein Feinstaub. Wir nutzen ausschließlich die Kraft der Sonne für Ihren Ausflug.</p>
+                                </ScrollReveal>
+                                <ScrollReveal className="text-center" style={{ transitionDelay: '0.2s' }}>
+                                    <div className="mb-8 flex justify-center"><Icon name="volume-x" size={48} className="text-gold" /></div>
+                                    <h3 className="text-2xl font-serif mb-4">100% Stille</h3>
+                                    <p className="text-slate-500 leading-relaxed">Unsere Elektromotoren arbeiten lautlos. Perfekt für exklusive Events und entspannte Rundfahrten.</p>
+                                </ScrollReveal>
+                                <ScrollReveal className="text-center" style={{ transitionDelay: '0.4s' }}>
+                                    <div className="mb-8 flex justify-center"><Icon name="anchor" size={48} className="text-gold" /></div>
+                                    <h3 className="text-2xl font-serif mb-4">Zertifiziert</h3>
+                                    <p className="text-slate-500 leading-relaxed">Pionierarbeit seit 2010. Unsere Flotte erfüllt höchste Sicherheits- und Umweltstandards.</p>
+                                </ScrollReveal>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Fleet: Bento Grid Layout */}
+                    <section id="flotte" className="py-32 px-8 max-w-7xl mx-auto">
+                        <ScrollReveal className="mb-20">
+                            <h2 className="text-5xl font-serif mb-4">Unsere Flotte</h2>
+                            <div className="w-24 h-1 bg-gold"></div>
+                        </ScrollReveal>
+
+                        <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
+                            {/* Large Feature */}
+                            <ScrollReveal className="md:col-span-8 group img-hover relative h-[500px] overflow-hidden rounded-3xl">
+                                <img src="https://www.berlin.de/binaries/asset/image_assets/6229428/source/1594368340/1000x500/" className="w-full h-full object-cover" />
+                                <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-all"></div>
+                                <div className="absolute bottom-12 left-12 text-white">
+                                    <span className="text-xs uppercase tracking-[0.3em] mb-2 block">Das Flaggschiff</span>
+                                    <h3 className="text-4xl font-serif mb-4">SunCat 120 „Hermine“</h3>
+                                    <p className="max-w-md text-slate-200">Platz für bis zu 180 Gäste. Ideal für Hochzeiten und große Firmenevents.</p>
+                                </div>
+                            </ScrollReveal>
+
+                            {/* Small Feature 1 */}
+                            <ScrollReveal className="md:col-span-4 group img-hover relative h-[500px] overflow-hidden rounded-3xl" style={{ transitionDelay: '0.2s' }}>
+                                <img src="https://www.solarwaterworld.de/wp-content/uploads/sites/3/2023/02/suncat46_ch3_slide6.png" className="w-full h-full object-cover" />
+                                <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-all"></div>
+                                <div className="absolute bottom-8 left-8 text-white">
+                                    <h3 className="text-2xl font-serif mb-2">SunCat 46</h3>
+                                    <p className="text-sm text-slate-200">Der wendige Klassiker für City-Touren.</p>
+                                </div>
+                            </ScrollReveal>
+
+                            {/* Small Feature 2 */}
+                            <ScrollReveal className="md:col-span-4 group img-hover relative h-[400px] overflow-hidden rounded-3xl">
+                                <img src="https://www.solarwaterworld.de/wp-content/uploads/sites/3/2023/02/SOLON_ch1_banner.png" className="w-full h-full object-cover" />
+                                <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-all"></div>
+                                <div className="absolute bottom-8 left-8 text-white">
+                                    <h3 className="text-2xl font-serif mb-2">SunCat 58 „Solon“</h3>
+                                </div>
+                            </ScrollReveal>
+
+                            {/* Text Block */}
+                            <ScrollReveal className="md:col-span-8 bg-water rounded-3xl p-12 flex flex-col justify-center">
+                                <h3 className="text-3xl font-serif mb-6">Individueller Charter</h3>
+                                <p className="text-slate-600 mb-8 max-w-xl">
+                                    Mieten Sie Ihr eigenes Solarschiff inklusive Kapitän und Servicepersonal. Wir gestalten Ihre Route und das Catering ganz nach Ihren Wünschen.
+                                </p>
+                                <button className="btn-elegant border border-navy w-fit px-10 py-4 font-bold uppercase text-xs tracking-widest">Jetzt Anfragen</button>
+                            </ScrollReveal>
+                        </div>
+                    </section>
+
+                    {/* Experience Section */}
+                    <section id="erlebnis" className="py-32 bg-navy text-white overflow-hidden">
+                        <div className="max-w-7xl mx-auto px-8 grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
+                            <ScrollReveal>
+                                <h2 className="text-5xl font-serif mb-8 leading-tight">Ein Erlebnis für <br />alle Sinne.</h2>
+                                <ul className="space-y-8">
+                                    <li className="flex gap-6">
+                                        <div className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center shrink-0">01</div>
+                                        <div>
+                                            <h4 className="text-xl font-bold mb-2">Panoramablick</h4>
+                                            <p className="text-slate-400">Großzügige Decks und Glasfronten für die beste Sicht auf die Berliner Highlights.</p>
+                                        </div>
+                                    </li>
+                                    <li className="flex gap-6">
+                                        <div className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center shrink-0">02</div>
+                                        <div>
+                                            <h4 className="text-xl font-bold mb-2">Kulinarik</h4>
+                                            <p className="text-slate-400">Vom Berliner Buffet bis zum exklusiven 5-Gänge-Menü – alles ist möglich.</p>
+                                        </div>
+                                    </li>
+                                    <li className="flex gap-6">
+                                        <div className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center shrink-0">03</div>
+                                        <div>
+                                            <h4 className="text-xl font-bold mb-2">Barrierefreiheit</h4>
+                                            <p className="text-slate-400">Unsere gesamte Flotte ist für Rollstuhlfahrer zugänglich und zertifiziert.</p>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </ScrollReveal>
+                            <ScrollReveal className="relative">
+                                <img 
+                                    src="https://www.solarwaterworld.de/schiffstouren/wp-content/uploads/sites/4/2022/08/banner.jpg" 
+                                    className="rounded-[4rem] rotate-3 hover:rotate-0 transition-transform duration-1000"
+                                    referrerPolicy="no-referrer"
+                                />
+                            </ScrollReveal>
+                        </div>
+                    </section>
+
+                    {/* Footer / Contact */}
+                    <footer id="kontakt" className="py-24 px-8 border-t border-slate-100">
+                        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-16">
+                            <div className="md:col-span-2">
+                                <div className="flex items-center gap-3 mb-8">
+                                    <Icon name="sun" className="text-gold" size={28} />
+                                    <span className="text-2xl font-serif font-bold">Solarwaterworld</span>
+                                </div>
+                                <p className="text-slate-400 max-w-sm mb-8">
+                                    Wir freuen uns darauf, Sie an Bord begrüßen zu dürfen. Kontaktieren Sie uns für individuelle Anfragen oder Buchungen.
+                                </p>
+                                <div className="flex gap-6">
+                                    <Icon name="instagram" className="hover:text-gold cursor-pointer" />
+                                    <Icon name="facebook" className="hover:text-gold cursor-pointer" />
+                                    <Icon name="mail" className="hover:text-gold cursor-pointer" />
+                                </div>
+                            </div>
+                            <div>
+                                <h4 className="font-bold mb-6 uppercase text-xs tracking-widest">Standorte</h4>
+                                <ul className="text-slate-500 space-y-4 text-sm">
+                                    <li>Schlesische Straße 28<br />10997 Berlin</li>
+                                    <li>Stralauer Allee 3<br />10245 Berlin</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 className="font-bold mb-6 uppercase text-xs tracking-widest">Kontakt</h4>
+                                <ul className="text-slate-500 space-y-4 text-sm">
+                                    <li>+49 (0)30 814 534 960</li>
+                                    <li>info@solarwaterworld.de</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div className="max-w-7xl mx-auto mt-24 pt-8 border-t border-slate-50 text-center text-xs text-slate-400 uppercase tracking-widest">
+                            © {new Date().getFullYear()} Solarwaterworld AG — Pionier der Solarschifffahrt
+                        </div>
+                    </footer>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
